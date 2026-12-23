@@ -81,5 +81,11 @@ export const work: Project[] = [
     description:['A company website for a plastic mould maker in Türkiye.','موقع لشركة متخصصة بتصنيع قوالب البلاستيك في تركيا.'],
     story:['I built the website for ZainPlast in Gaziantep to present the company’s plastic mould manufacturing work to prospective customers. I used PHP for the server-side pages and SQL for the data behind them.','صممت موقع زين بلاست في غازي عنتاب لعرض أعمال الشركة في مجال تصنيع قوالب البلاستيك للعملاء المحتملين. استخدمت لغة بي إتش بي لصفحات الخادم وإس كيو إل لإدارة البيانات.'],
     stack:['PHP','SQL','Web development'],screen:'zainPlast.png'
+  },
+  {
+    path:'bassma', field:'apps', title:['Bassma Center POS','نظام نقاط البيع لمركز بصمة'],
+    description:['An Arabic point-of-sale app for managing sales, stock and supplier payments.','تطبيق نقاط بيع بواجهة عربية لإدارة المبيعات والمخزون ودفعات المورّدين.'],
+    story:['I built the checkout screen so staff can scan a barcode, check the available quantity and save a sales invoice. They can search past invoices and see who issued each one. On the purchasing side, staff can record partial payments against a supplier invoice and see the outstanding balance. I connected the React Native app to a Node.js and Express API backed by MongoDB.','صمّمت شاشة البيع ليتمكّن الموظف من مسح الباركود والتحقّق من الكمية المتوفرة وحفظ فاتورة البيع. ويمكنه البحث في الفواتير السابقة ومعرفة من أصدر كل فاتورة. وفي قسم المشتريات، يستطيع الموظف تسجيل دفعات جزئية على فاتورة المورّد ومتابعة الرصيد المتبقي. ربطت التطبيق بخادم يدير بيانات المبيعات والمخزون وحسابات المورّدين.'],
+    stack:['React Native','Expo','Node.js','Express','MongoDB','Firebase'], cover:8
   }
 ]
