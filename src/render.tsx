@@ -2,6 +2,8 @@ import {renderToStaticMarkup} from 'react-dom/server'
 import {work, fields, Pair, Project} from './work'
 declare function require(id:string):any
 const {writeFileSync,readFileSync}=require('node:fs')
+// Invalidate cached assets when their contents change on GitHub Pages.
+const asset = (path:string) => path + '?v=' + require('node:crypto').createHash('sha256').update(readFileSync(path)).digest('hex').slice(0,10)
 const tech = readFileSync('assets/tech.svg','utf8').replace('<svg ','<svg style="position:absolute;width:0;height:0" aria-hidden="true" ')
 const github='https://github.com/Mahmoud1162020'
 const email='mahmoudalsaffar322@gmail.com'
@@ -20,7 +22,7 @@ function icon(key:keyof typeof paths){return <svg className={'ico '+key} viewBox
 function Header({home}:{home:boolean}){
   let root=home?'':'index.html'
   return <header><div className="wrap bar">
-    <a className="brand" href={home?'#top':root}><img src="assets/mm.svg" alt="" width="48" height="32"/>{t(...name)}</a>
+    <a className="brand" href={home?'#top':root}><img src={asset('assets/mm.svg')} alt="" width="48" height="32"/>{t(...name)}</a>
     <nav id="nav"><a href={root+'#projects'}>{t('Work','الأعمال')}</a><a href={root+'#expertise'}>{t('Expertise','الخبرات')}</a><a href={root+'#about'}>{t('About','نبذة عني')}</a><a className="mobile-contact" href="#contact">{t("Contact","اتصل بي")}</a></nav>
     <div className="actions"><button id="locale">{icon('globe')}{t('العربية','English')}</button><a className="btn dark" href="#contact">{t("Let’s talk","لنتحدث")}{icon('northeast')}</a>
     <button id="toggle" aria-expanded="false" aria-controls="nav">{icon('menu')}{icon('close')}<span className="sr">{t('Menu','القائمة')}</span></button></div>
@@ -113,8 +115,8 @@ function page(p?:Project,resume=false){
  <meta charSet="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
  <title>{heading}</title><meta name="description" content={desc}/><link rel="canonical" href={base+(home?'':file)}/>
  <meta property="og:title" content={heading}/><meta property="og:description" content={desc}/><meta property="og:image" content={base+'assets/arm.webp'}/>
- <link rel="icon" href="assets/mm.svg"/><link rel="stylesheet" href="portfolio.css"/>
- <script src="portfolio.js" defer></script>
+ <link rel="icon" href={asset('assets/mm.svg')}/><link rel="stylesheet" href={asset('portfolio.css')}/>
+ <script src={asset('portfolio.js')} defer></script>
  </head><body id="top"><a className="skip" href="#main">{t('Skip to content','انتقل للمحتوى')}</a><Header home={home}/><main id="main">
  {p?<Case p={p}/>:resume?<><h1 className="sr">{t(...name)}</h1><About/><Expertise/></>:<Home/>}</main><Footer/></body></html>
  writeFileSync(file,'<!doctype html>\n'+renderToStaticMarkup(content)+'\n')
