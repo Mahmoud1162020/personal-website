@@ -53,7 +53,7 @@ function Home(){return <>
     <div className="location">{icon('pin')}{t('Mosul, Iraq','الموصل، العراق')}</div>
    </div><Robot/>
  </div></section>
- <div className="tools"><div className="wrap logos" dir="ltr">
+ <div className="tools" id="Skills"><div className="wrap logos" dir="ltr">
  <div dangerouslySetInnerHTML={{__html:tech}} hidden/>
  {['React','TypeScript','Node.js','Python','Raspberry Pi','MongoDB'].map(n=><div key={n}><svg aria-hidden="true" viewBox="0 0 128 128"><use href={'#'+n.toLowerCase().replace(/[. ]/g,'')}/></svg>{n}</div>)}
  </div></div>

@@ -15,7 +15,7 @@ img,video,svg{display:block;max-width:100%}
 header{background:#fffffff5;backdrop-filter:blur(14px);position:sticky;top:0;z-index:10;border-bottom:1px solid var(--line)}
 .bar,.brand,nav,.actions,.btn,#locale,.buttons,.location,.label,.logos,.logos>div,.section-head,.filters,.card-title,.tags,.back,.next,.bottom,.bottom a,.mail,.mail a,summary{display:flex;align-items:center}
 .bar{justify-content:space-between;height:82px;position:relative}
-.brand{gap:12px;font-weight:800;font-size:18px;letter-spacing:-.055em}
+.brand{gap:12px;font-weight:800;font-size:18px;letter-spacing:-.04em}
 .brand img{width:46px;height:auto}
 nav{gap:clamp(24px,3.2vw,52px);font-size:15px;font-weight:650}
 nav a:hover,#locale:hover,.card:hover h3,.back:hover,.next:hover,summary:hover{color:var(--blue)}
@@ -38,8 +38,8 @@ nav a:hover,#locale:hover,.card:hover h3,.back:hover,.next:hover,summary:hover{c
 .label,small,.index{font:600 12px/1.4 ui-monospace,'Courier New',monospace;letter-spacing:.115em;text-transform:uppercase;color:var(--blue)}
 .label{gap:13px;margin-bottom:22px}
 .label:before{content:"";height:2px;width:33px;background:currentColor}
-h1,h2,h3{font-weight:800;letter-spacing:-.06em;line-height:1.08;text-wrap:balance}
-h1{font-size:clamp(66px,7.45vw,110px);letter-spacing:-.084em;line-height:.99;margin-inline-start:-.05em}
+h1,h2,h3{font-weight:800;letter-spacing:-.048em;line-height:1.08;text-wrap:balance}
+h1{font-size:clamp(66px,7.45vw,110px);letter-spacing:-.054em;line-height:.99;margin-inline-start:-.05em}
 i{font-style:normal;color:var(--blue)}
 p{font-size:17px;line-height:1.75;color:var(--muted);font-weight:500}
 .intro p,.lead{font-size:clamp(17px,1.4vw,21px);max-width:485px;line-height:1.65;margin:26px 0 31px;letter-spacing:-.018em;text-wrap:pretty}
@@ -106,7 +106,7 @@ footer a:hover,footer button:hover,#status{color:#97baff}
 .bottom a,.next,.back{gap:8px;font-weight:650}
 .bottom svg{width:15px}
 .study .label{margin-top:60px}
-.study h1{font-size:clamp(50px,6vw,90px);letter-spacing:-.065em;line-height:1.1}
+.study h1{font-size:clamp(50px,6vw,90px);letter-spacing:-.047em;line-height:1.1}
 .lead{max-width:720px}
 .casebody{margin-block:54px;padding-top:45px;border-top:1px solid var(--line)}
 .casebody h2{font-size:34px;margin-bottom:18px}
@@ -156,7 +156,7 @@ html[dir=rtl]{font-family:'IBM Plex Sans Arabic',Arial,sans-serif}
  .dark{display:none}.actions #locale{font-size:14px}
  nav.open:after{display:none}
  .stage{display:flex;flex-direction:column;align-items:stretch;padding-block:46px 12px}
- .intro h1{font-size:clamp(54px,15.8vw,88px);line-height:1.01}
+ .intro h1{font-size:clamp(53px,15.8vw,88px);line-height:1.01}
  .label{font-size:11px;gap:10px;margin-bottom:18px}
  .label:before{width:26px}
  .intro p{margin:20px 0 23px;max-width:460px;font-size:16px;line-height:1.6}
