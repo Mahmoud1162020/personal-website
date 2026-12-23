@@ -50,7 +50,7 @@ function Home(){return <>
    <div className="intro">
     <div className="label">{t('Computer Engineer','مهندس حاسوب')}</div>
     <h1><span lang="en">Mahmood<br/>Muwaffaq<i>.</i></span><span lang="ar">محمود<br/>موفق<i>.</i></span></h1>
-    <p>{t('I build software and industrial automation systems, from web and mobile apps to machines on the factory floor.','أطوّر البرمجيات وأنظمة الأتمتة الصناعية، من تطبيقات الويب والموبايل إلى التحكم بالمكائن في خطوط الإنتاج.')}</p>
+    <p>{t('I build web, mobile and desktop apps and automate machines on the factory floor.','أطوّر البرمجيات وأنظمة الأتمتة الصناعية، من تطبيقات الويب والموبايل وسطح المكتب إلى التحكم بالمكائن في خطوط الإنتاج.')}</p>
     <div className="buttons"><a href="#projects" className="btn blue">{t('View projects','تصفّح المشاريع')}{icon('down')}</a><a className="btn light" href={github}>{icon('git')}GitHub</a></div>
     <div className="location">{icon('pin')}{t('Mosul, Iraq','الموصل، العراق')}</div>
    </div><Robot/>
@@ -64,7 +64,7 @@ function Home(){return <>
  <div className="section-head"><h2>{t('Selected work','مشاريع مختارة')}<i>.</i></h2>
  <div className="filters">{Object.entries({all:['All','الكل'] as Pair,...fields}).map(([k,v])=><button data-filter={k} key={k} aria-pressed={k==='all'}>{t(v[0],v[1])}</button>)}</div></div>
  <div className="grid">{work.map((p,i)=><a key={p.path} className="card" data-field={p.field} href={p.path+'.html'}>
-   <div className="preview"><Visual p={p} small/><span className="index">0{i+1}</span></div>
+   <div className="preview"><Visual p={p} small/><span className="index">{String(i+1).padStart(2,'0')}</span></div>
    <div className="card-title"><h3>{t(...p.title)}</h3>{icon('northeast')}</div>
    <p>{t(...p.description)}</p><Tags p={p}/></a>)}</div>
  </section>

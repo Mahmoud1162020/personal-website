@@ -11,4 +11,4 @@
 
 ## Media
 
-The arm and four industrial cover illustrations in assets are AI-generated concept artwork. The screenshots and project footage in images are from the original portfolio. Technology icons are from [Devicon](https://github.com/devicons/devicon) under the [MIT license](assets/devicon-LICENSE.txt).
+The arm and eight project cover illustrations in assets are AI-generated concept artwork. The screenshots and project footage in images are from the original portfolio. Technology icons are from [Devicon](https://github.com/devicons/devicon) under the [MIT license](assets/devicon-LICENSE.txt).

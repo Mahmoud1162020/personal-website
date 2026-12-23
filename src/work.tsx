@@ -2,7 +2,7 @@ export type Pair = [string, string]
 export const fields = {
   control: ['Automation','الأتمتة'],
   embedded: ['Embedded & IoT','الأنظمة المدمجة وإنترنت الأشياء'],
-  apps: ['Web & mobile','الويب والموبايل']
+  apps: ['Apps','التطبيقات']
 } satisfies Record<string, Pair>
 export type Project = {
   path: string, field: keyof typeof fields, title: Pair, description: Pair, story: Pair,
@@ -35,6 +35,30 @@ export const work: Project[] = [
     stack:['ESP32','IoT','Remote control'], cover:3
   },
   {
+    path:'sorting', field:'control', title:['Bread shape inspection','فحص شكل الأرغفة'],
+    description:['A camera checks each loaf’s shape and keeps separate counts for accepted and rejected bread.','تفحص الكاميرا شكل كل رغيف وتحسب عدد الأرغفة المقبولة والمرفوضة بشكل منفصل.'],
+    story:['I built a vision application that finds the outline of each loaf in the camera feed. It checks how closely the outline resembles a circle and compares the length and width against adjustable limits. The tracker follows each loaf across frames so the operator can see separate running totals for both groups.','طوّرت تطبيق رؤية حاسوبية يحدّد محيط كل رغيف في صور الكاميرا. يقيس البرنامج مدى استدارة الرغيف ويقارن نسبة طوله إلى عرضه بحدود يضبطها المشغّل. ثم يتتبّع كل رغيف عبر الصور المتتالية ويعرض عدّادين منفصلين للأرغفة المقبولة والمرفوضة.'],
+    stack:['Python','OpenCV','NumPy'], cover:4
+  },
+  {
+    path:'physicoplus', field:'apps', title:['PhysicoPlus','فيزيكو بلس'],
+    description:['A mobile workspace for physiotherapists to build exercise programs and share them with patients.','تطبيق يساعد أخصائيي العلاج الطبيعي على إعداد برامج التمارين ومشاركتها مع المرضى.'],
+    story:['I built the mobile app around a therapist’s workflow. Practitioners can search a library of exercise videos, select exercises for a program and send the patient a link. The interface supports English and French, and administrators can manage videos, audio and subtitles from the app.','صممت التطبيق ليتناسب مع عمل أخصائي العلاج الطبيعي. يبحث الأخصائي في مكتبة فيديوهات التمارين ويختار التمارين المناسبة للبرنامج ثم يرسل رابطاً إلى المريض. يدعم التطبيق الإنكليزية والفرنسية، ويتيح للمشرفين إدارة الفيديو والصوت والترجمة النصية.'],
+    stack:['React Native','Expo','TypeScript'], cover:5
+  },
+  {
+    path:'hadeed', field:'apps', title:['Hadeed fabric inventory','حديد لإدارة مخزون الأقمشة'],
+    description:['An offline desktop app for tracking fabric across multiple warehouses.','تطبيق سطح مكتب لإدارة مخزون الأقمشة في عدة مخازن دون اتصال بالإنترنت.'],
+    story:['I designed the stock entry and dispatch screens around a barcode reader. Staff scan a label to find a fabric, record the quantity and move straight to the next roll. The app prints barcode labels and stores inventory records locally in SQLite, so the shop can keep working offline.','صممت شاشات الإدخال والإخراج لتعمل مع قارئ الباركود. يمسح الموظف الملصق لتحديد صنف القماش ويسجّل الكمية ثم ينتقل مباشرة إلى اللفة التالية. يطبع التطبيق ملصقات الباركود ويحفظ سجلات المخزون محلياً في قاعدة بيانات SQLite ليستمر العمل دون إنترنت.'],
+    stack:['Electron','React','TypeScript','SQLite'], cover:6
+  },
+  {
+    path:'caseflow', field:'apps', title:['CaseFlow property management','كيس فلو لإدارة العقارات'],
+    description:['A desktop application for managing properties, rentals, client accounts and transactions.','تطبيق سطح مكتب لإدارة العقارات والإيجارات وحسابات العملاء والمعاملات.'],
+    story:['I brought property records, rental agreements and client accounts together in one desktop app with an Arabic interface. The reports show which properties are available, rented or sold. Monthly charts help the office compare activity across the year.','جمعت سجلات العقارات والإيجارات وحسابات العملاء في تطبيق سطح مكتب بواجهة عربية. تعرض التقارير العقارات المتاحة والمؤجرة والمباعة، وتساعد الرسوم البيانية الشهرية المكتب على مقارنة النشاط على مدار السنة.'],
+    stack:['Electron','React','TypeScript','MUI'], cover:7
+  },
+  {
     path:'Prixmap', field:'apps', title:['Prixmap','بريكس ماب'],
     description:['A shopping app with maps and a virtual eyewear fitting room.','تطبيق للتسوق يعرض المتاجر على الخريطة ويتيح تجربة النظارات افتراضياً.'],
     story:['I built this progressive web app for bioTRIX in France. Shop owners can manage products and orders. Shoppers can explore stores on a map, try on glasses using their camera and pay through Stripe. The app also keeps selected pages available offline.','طوّرت تطبيق ويب تقدّمياً لشركة بايوتريكس في فرنسا. يدير أصحاب المتاجر المنتجات والطلبات، ويستطيع المتسوقون استكشاف المتاجر على الخريطة وتجربة النظارات بالكاميرا والدفع عبر سترايب. تظل بعض الصفحات متاحة دون اتصال بالإنترنت.'],
@@ -59,4 +83,3 @@ export const work: Project[] = [
     stack:['PHP','SQL','Web development'],screen:'zainPlast.png'
   }
 ]
-
