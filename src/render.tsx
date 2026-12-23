@@ -50,7 +50,7 @@ function Home(){return <>
    <div className="intro">
     <div className="label">{t('Computer Engineer','مهندس حاسوب')}</div>
     <h1><span lang="en">Mahmood<br/>Muwaffaq<i>.</i></span><span lang="ar">محمود<br/>موفق<i>.</i></span></h1>
-    <p>{t('I build web, mobile and desktop apps and automate machines on the factory floor.','أطوّر البرمجيات وأنظمة الأتمتة الصناعية، من تطبيقات الويب والموبايل وسطح المكتب إلى التحكم بالمكائن في خطوط الإنتاج.')}</p>
+    <p>{t('I build custom AI agents for businesses, develop web, mobile and desktop apps, and automate industrial machinery.','أطوّر وكلاء ذكاء اصطناعي حسب احتياجات كل شركة، وأبني تطبيقات الويب والموبايل وسطح المكتب، وأعمل على أتمتة المكائن الصناعية.')}</p>
     <div className="buttons"><a href="#projects" className="btn blue">{t('View projects','تصفّح المشاريع')}{icon('down')}</a><a className="btn light" href={github}>{icon('git')}GitHub</a></div>
     <div className="location">{icon('pin')}{t('Mosul, Iraq','الموصل، العراق')}</div>
    </div><Robot/>
@@ -76,6 +76,7 @@ function Visual({p,small=false}:{p:Project,small?:boolean}){
  return <video muted={small} playsInline preload="metadata" controls={!small} src={'images/'+p.video+'#t=0.5'}/>
 }
 const skills:[Pair,Pair][]=[
+ [['Custom AI agents','وكلاء ذكاء اصطناعي حسب الطلب'],['I build AI agents for companies in any industry. I tailor each agent to your team’s tools, procedures and approval rules. For example, an agent can read invoices, enter the details into your ERP system and flag discrepancies for your team to review.','أطوّر وكلاء ذكاء اصطناعي للشركات في جميع القطاعات. أخصّص كل وكيل ليتوافق مع برامج شركتكم وإجراءات العمل وصلاحيات الموافقة. مثلاً، يمكن للوكيل قراءة الفواتير وإدخال بياناتها في نظام إدارة موارد الشركة وتنبيه فريقكم إلى أي اختلافات لمراجعتها.']],
  [['Industrial automation','الأتمتة الصناعية'],['I program PLCs, build HMI screens and synchronize drives, servos and encoders for production lines.','أبرمج المتحكمات وشاشات التشغيل وأنسّق عمل مغيرات السرعة والسيرفو والإنكودر على خطوط الإنتاج.']],
  [['Web & mobile development','تطوير الويب والموبايل'],['I build customer-facing apps and internal tools with React, React Native, Node.js and SQL or MongoDB databases.','أطوّر تطبيقات العملاء وأدوات إدارة الأعمال باستخدام رياكت ورياكت نيتف ونود وقواعد البيانات العلائقية أو مونغو دي بي.']],
  [['Industrial IoT','إنترنت الأشياء الصناعي'],['I connect field equipment to dashboards for remote monitoring and control using MQTT and Modbus.','أربط المعدات بلوحات المتابعة والمراقبة والتحكم عن بُعد باستخدام بروتوكولات MQTT وModbus.']],
@@ -110,7 +111,7 @@ function Footer(){return <footer id="contact"><div className="wrap block"><div c
 function page(p?:Project,resume=false){
  const home=!p&&!resume, file=p?p.path+'.html':resume?'resume.html':'index.html'
  const heading=home?title:(p?p.title[0]:'About')+' — '+name[0]
- const desc=p?p.description[0]:'Computer engineer in Mosul, Iraq. Explore industrial automation, machine vision, embedded systems, web and mobile projects by Mahmood Muwaffaq.'
+ const desc=p?p.description[0]:'Computer engineer in Mosul, Iraq. Mahmood Muwaffaq builds custom AI agents for businesses, develops apps and automates industrial machinery.'
  const content=<html lang="en" dir="ltr"><head>
  <meta charSet="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
  <title>{heading}</title><meta name="description" content={desc}/><link rel="canonical" href={base+(home?'':file)}/>
