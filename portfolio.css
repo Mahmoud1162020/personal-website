@@ -183,3 +183,16 @@ html[dir=rtl]{font-family:'IBM Plex Sans Arabic',Arial,sans-serif}
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}}
 
 .mobile-contact{display:none}@media(max-width:800px){.mobile-contact{display:block}}
+.section-head{align-items:flex-start;flex-direction:column;gap:26px}
+.filters{gap:7px}
+.filters button{border:1px solid var(--line)}
+.brand-panel{--paper:white;--tone:#537498;display:grid;place-items:center;aspect-ratio:1.7;border-radius:16px;background:linear-gradient(135deg,var(--tone),#11233e);overflow:hidden}
+.mark1{--paper:#174737;--tone:#398061}
+.mark2{--paper:#183a51;--tone:#67a49c}
+.mark3{--tone:#bd8234}
+.mark4{--tone:#315fcb}
+.brand-window{height:80%;width:78%;background:var(--paper);border-radius:9px;overflow:hidden;box-shadow:0 16px 30px #00112c44;display:flex;flex-direction:column;align-items:center}
+.window-top{display:flex;gap:5px;align-items:center;height:12%;width:100%;padding-left:5%;background:#eef2f9}
+.window-top span{height:25%;aspect-ratio:1;background:#93a4bb;border-radius:50%}
+.brand-window img{height:78%;margin:auto;object-fit:contain}
+@media(max-width:690px){.filters{gap:6px}.filters button{padding:9px 12px}}

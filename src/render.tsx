@@ -8,7 +8,7 @@ const tech = readFileSync('assets/tech.svg','utf8').replace('<svg ','<svg style=
 const github='https://github.com/Mahmoud1162020'
 const email='mahmoudalsaffar322@gmail.com'
 const name:Pair=['Mahmood Muwaffaq','محمود موفق']
-const title='Mahmood Muwaffaq — Software & Industrial Automation Engineer'
+const title='Mahmood Muwaffaq — AI, Software & Industrial Automation'
 const base='https://mahmoud1162020.github.io/personal-website/'
 function t(en:string,ar:string){return <><span lang="en">{en}</span><span lang="ar">{ar}</span></>}
 const paths={
@@ -71,6 +71,7 @@ function Home(){return <>
  <Expertise/><About/></>}
 function Tags({p}:{p:Project}){return <div className="tags">{p.stack.map(s=><bdi key={s}>{s}</bdi>)}</div>}
 function Visual({p,small=false}:{p:Project,small?:boolean}){
+ if(p.mark!==undefined)return <div className={'brand-panel mark'+p.mark}><div className="brand-window"><div className="window-top" dir="ltr"><span/><span/><span/></div><img loading={small?'lazy':'eager'} src={'assets/mark-'+p.mark+'.webp'} alt=""/></div></div>
  if(p.cover!==undefined)return <img src={'assets/cover-'+p.cover+'.webp'} loading={small?'lazy':'eager'} alt=""/>
  if(p.screen)return <div className={'screen '+p.path}>{[p.screen,...(p.path==='pharmacy'?p.extra||[]:[])].map(img=><img loading="lazy" key={img} src={'images/'+img} alt=""/>)}</div>
  return <video muted={small} playsInline preload="metadata" controls={!small} src={'images/'+p.video+'#t=0.5'}/>
@@ -95,7 +96,8 @@ function Case({p}:{p:Project}){
  return <article className="wrap block study"><a className="back" href="index.html#projects">{icon('back')}{t('All projects','كل المشاريع')}</a>
  <div className="label">{t(...fields[p.field])}</div>
  <h1>{t(...p.title)}<i>.</i></h1><p className="lead">{t(...p.description)}</p><Tags p={p}/>
- <div className="casebody"><div><h2>{t('How it works','آلية العمل')}</h2><p>{t(...p.story)}</p>
+ <div className="casebody"><div><h2>{p.field==='web'?t('Website design','تصميم الموقع'):t('How it works','آلية العمل')}</h2><p>{t(...p.story)}</p>
+ {p.url&&<a href={p.url} className="btn light">{t('Visit website','زيارة الموقع')}{icon('northeast')}</a>}
  {p.repo&&<a className="btn light" href={github+'/'+p.repo}>{icon('git')}{t('Source code','الكود المصدري')}</a>}</div>
  <div><figure><Visual p={p}/>{p.cover!==undefined&&<figcaption>{t('Illustrative rendering','صورة توضيحية')}</figcaption>}</figure>
  {p.cover!==undefined&&p.video&&<video controls playsInline preload="metadata" src={'images/'+p.video}/>}
@@ -115,7 +117,7 @@ function page(p?:Project,resume=false){
  const content=<html lang="en" dir="ltr"><head>
  <meta charSet="utf-8"/><meta name="viewport" content="width=device-width,initial-scale=1"/>
  <title>{heading}</title><meta name="description" content={desc}/><link rel="canonical" href={base+(home?'':file)}/>
- <meta property="og:title" content={heading}/><meta property="og:description" content={desc}/><meta property="og:image" content={base+'assets/arm.webp'}/>
+ <meta property="og:title" content={heading}/><meta property="og:description" content={desc}/><meta property="og:image" content={base+'assets/'+(p?.cover!==undefined?'cover-'+p.cover+'.webp':'arm.webp')}/>
  <link rel="icon" href={asset('assets/mm.svg')}/><link rel="stylesheet" href={asset('portfolio.css')}/>
  <script src={asset('portfolio.js')} defer></script>
  </head><body id="top"><a className="skip" href="#main">{t('Skip to content','انتقل للمحتوى')}</a><Header home={home}/><main id="main">
